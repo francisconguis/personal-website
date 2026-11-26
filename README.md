@@ -1,6 +1,8 @@
 # Personal Portfolio — Francis Philip B. Conguis
 
-A responsive static personal portfolio website built with HTML, CSS, and JavaScript, designed for deployment on an **AWS EC2 Windows Server** instance using **Internet Information Services (IIS)**.
+A responsive static personal portfolio website built with HTML, CSS, and JavaScript, hosted on an **AWS EC2 Windows Server** instance using **Internet Information Services (IIS)**.
+
+**Live Website:** http://13.229.59.117/
 
 ## About
 
@@ -46,7 +48,7 @@ Personal Website/
    Remove-Item "C:\inetpub\wwwroot\iisstart.htm" -ErrorAction SilentlyContinue
    Copy-Item "C:\site\personal-website-main\*" -Destination "C:\inetpub\wwwroot\" -Recurse -Force
    ```
-5. Open `http://<your-EC2-Public-IPv4>` in your browser to view the live portfolio.
+5. Open http://13.229.59.117/ in your browser to view the live portfolio.
 
 ## Author
 
