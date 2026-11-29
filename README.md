@@ -1,4 +1,4 @@
-# Personal Portfolio — Francis Philip B. Conguis
+# Personal Portfolio - Francis Philip B. Conguis
 
 A responsive static personal portfolio website built with HTML, CSS, and JavaScript, hosted on an **AWS EC2 Windows Server** instance using **Internet Information Services (IIS)**.
 
@@ -10,10 +10,10 @@ Created for **Francis Philip B. Conguis**, a BSIT student majoring in Data Scien
 
 ## Features
 
-- **Responsive Layout** — Adapts cleanly across desktop, tablet, and mobile screens.
-- **Dark & Light Mode** — Built-in theme toggle with preference saved in `localStorage`.
-- **Structured Portfolio Sections** — Hero with Python/Pandas profile card, About Me, Technical Skills, Featured Projects, Education timeline, and Contact form.
-- **Static & Lightweight** — Pure HTML, CSS, and vanilla JavaScript with no build step required.
+- **Responsive Layout**: Adapts cleanly across desktop, tablet, and mobile screens.
+- **Dark & Light Mode**: Built-in theme toggle with preference saved in `localStorage`.
+- **Structured Portfolio Sections**: Hero with Python/Pandas profile card, About Me, Technical Skills, Featured Projects, Education timeline, and Contact form.
+- **Static & Lightweight**: Pure HTML, CSS, and vanilla JavaScript with no build step required.
 
 ## Project Structure
 
@@ -53,4 +53,4 @@ Personal Website/
 ## Author
 
 **Francis Philip B. Conguis**  
-BSIT Major in Data Science — Polytechnic University of the Philippines (PUP)
+BSIT Major in Data Science, Polytechnic University of the Philippines (PUP)
