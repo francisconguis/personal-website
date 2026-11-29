@@ -608,7 +608,7 @@ a {
 .timeline {
   border-left: 2px solid var(--accent);
   padding-left: 1.75rem;
-  max-width: 760px;
+  width: 100%;
 }
 
 .timeline-item {
