@@ -682,6 +682,15 @@ a {
 
 .contact-icon {
   font-size: 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-icon svg {
+  width: 24px;
+  height: 24px;
+  display: block;
 }
 
 .contact-card h3 {
