@@ -47,16 +47,37 @@ if (themeToggle) {
   });
 }
 
-// Contact form demo handler (static site)
+// Contact form handler via FormSubmit
 const contactForm = document.getElementById("contactForm");
 const formStatus = document.getElementById("formStatus");
 
 if (contactForm && formStatus) {
-  contactForm.addEventListener("submit", (event) => {
+  contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
     const nameInput = document.getElementById("name");
     const senderName = nameInput ? nameInput.value.trim() : "there";
-    formStatus.textContent = `Thanks, ${senderName}! Your message has been recorded.`;
-    contactForm.reset();
+
+    if (submitBtn) submitBtn.disabled = true;
+    formStatus.textContent = "Sending your message...";
+
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/francisconguis06@gmail.com", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(contactForm),
+      });
+
+      if (response.ok) {
+        formStatus.textContent = `Thanks, ${senderName}! Your message has been sent.`;
+        contactForm.reset();
+      } else {
+        formStatus.textContent = "Something went wrong. Please try again later.";
+      }
+    } catch {
+      formStatus.textContent = "Network error. Please check your connection and try again.";
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
 }
