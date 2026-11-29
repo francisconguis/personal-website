@@ -577,6 +577,33 @@ a {
   color: var(--text-muted);
 }
 
+.project-links {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent);
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.project-link:hover {
+  opacity: 0.85;
+  transform: translateX(2px);
+}
+
+.github-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
 /* ===== Education Timeline ===== */
 .timeline {
   border-left: 2px solid var(--accent);
