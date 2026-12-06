@@ -702,21 +702,21 @@ a {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.5rem;
-}
-
-.timeline-header {
   display: flex;
   align-items: center;
-  gap: 1.15rem;
-  margin-bottom: 0.85rem;
+  gap: 1.5rem;
+}
+
+.timeline-body {
+  flex: 1;
 }
 
 .school-logo {
-  width: 68px;
-  height: 68px;
+  width: 120px;
+  height: 120px;
   border-radius: 50%;
   background: #ffffff;
-  padding: 5px;
+  padding: 6px;
   object-fit: contain;
   flex-shrink: 0;
   border: 2px solid var(--border);
@@ -947,5 +947,15 @@ a {
 
   .hero {
     padding: 3.5rem 0 3rem;
+  }
+
+  .timeline-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .school-logo {
+    width: 84px;
+    height: 84px;
   }
 }
