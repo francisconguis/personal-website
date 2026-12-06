@@ -704,6 +704,24 @@ a {
   padding: 1.5rem;
 }
 
+.timeline-header {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  margin-bottom: 0.85rem;
+}
+
+.school-logo {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 5px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border: 2px solid var(--border);
+}
+
 .timeline-date {
   display: inline-block;
   font-size: 0.8rem;
