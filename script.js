@@ -82,14 +82,16 @@ if (contactForm && formStatus) {
   });
 }
 
-// Projects horizontal carousel
-const projectsTrack = document.getElementById("projectsTrack");
-const projectsPrev = document.getElementById("projectsPrev");
-const projectsNext = document.getElementById("projectsNext");
-const projectsDots = document.getElementById("projectsDots");
+// Reusable horizontal card carousel
+function initCarousel(trackId, prevId, nextId, dotsId, label) {
+  const track = document.getElementById(trackId);
+  const prevBtn = document.getElementById(prevId);
+  const nextBtn = document.getElementById(nextId);
+  const dotsEl = document.getElementById(dotsId);
 
-if (projectsTrack && projectsPrev && projectsNext && projectsDots) {
-  const cards = Array.from(projectsTrack.querySelectorAll(".project-card"));
+  if (!track || !prevBtn || !nextBtn || !dotsEl) return;
+
+  const cards = Array.from(track.querySelectorAll(".project-card"));
 
   const getPerPage = () => (window.innerWidth <= 900 ? 1 : 3);
   const getTotalPages = () => Math.max(1, Math.ceil(cards.length / getPerPage()));
@@ -101,7 +103,7 @@ if (projectsTrack && projectsPrev && projectsNext && projectsDots) {
 
   const getCurrentPage = () => {
     const total = getTotalPages();
-    const scrollLeft = projectsTrack.scrollLeft;
+    const scrollLeft = track.scrollLeft;
     let closest = 0;
     let minDiff = Infinity;
     for (let i = 0; i < total; i++) {
@@ -116,7 +118,7 @@ if (projectsTrack && projectsPrev && projectsNext && projectsDots) {
 
   const scrollToPage = (pageIndex) => {
     const clamped = Math.max(0, Math.min(getTotalPages() - 1, pageIndex));
-    projectsTrack.scrollTo({
+    track.scrollTo({
       left: getPageOffset(clamped),
       behavior: "smooth",
     });
@@ -124,32 +126,32 @@ if (projectsTrack && projectsPrev && projectsNext && projectsDots) {
 
   const renderDots = () => {
     const total = getTotalPages();
-    projectsDots.innerHTML = "";
+    dotsEl.innerHTML = "";
     for (let i = 0; i < total; i++) {
       const dot = document.createElement("button");
       dot.type = "button";
       dot.className = "carousel-dot";
-      dot.setAttribute("aria-label", `Go to project page ${i + 1}`);
+      dot.setAttribute("aria-label", `Go to ${label} page ${i + 1}`);
       dot.addEventListener("click", () => scrollToPage(i));
-      projectsDots.appendChild(dot);
+      dotsEl.appendChild(dot);
     }
   };
 
   const updateControls = () => {
     const page = getCurrentPage();
     const total = getTotalPages();
-    projectsPrev.disabled = page <= 0;
-    projectsNext.disabled = page >= total - 1;
+    prevBtn.disabled = page <= 0;
+    nextBtn.disabled = page >= total - 1;
 
-    projectsDots.querySelectorAll(".carousel-dot").forEach((dot, idx) => {
+    dotsEl.querySelectorAll(".carousel-dot").forEach((dot, idx) => {
       dot.classList.toggle("active", idx === page);
     });
   };
 
-  projectsPrev.addEventListener("click", () => scrollToPage(getCurrentPage() - 1));
-  projectsNext.addEventListener("click", () => scrollToPage(getCurrentPage() + 1));
+  prevBtn.addEventListener("click", () => scrollToPage(getCurrentPage() - 1));
+  nextBtn.addEventListener("click", () => scrollToPage(getCurrentPage() + 1));
 
-  projectsTrack.addEventListener("scroll", updateControls, { passive: true });
+  track.addEventListener("scroll", updateControls, { passive: true });
   window.addEventListener("resize", () => {
     renderDots();
     updateControls();
@@ -158,3 +160,6 @@ if (projectsTrack && projectsPrev && projectsNext && projectsDots) {
   renderDots();
   updateControls();
 }
+
+initCarousel("projectsTrack", "projectsPrev", "projectsNext", "projectsDots", "project");
+initCarousel("certsTrack", "certsPrev", "certsNext", "certsDots", "certification");
