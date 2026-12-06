@@ -81,3 +81,80 @@ if (contactForm && formStatus) {
     }
   });
 }
+
+// Projects horizontal carousel
+const projectsTrack = document.getElementById("projectsTrack");
+const projectsPrev = document.getElementById("projectsPrev");
+const projectsNext = document.getElementById("projectsNext");
+const projectsDots = document.getElementById("projectsDots");
+
+if (projectsTrack && projectsPrev && projectsNext && projectsDots) {
+  const cards = Array.from(projectsTrack.querySelectorAll(".project-card"));
+
+  const getPerPage = () => (window.innerWidth <= 900 ? 1 : 3);
+  const getTotalPages = () => Math.max(1, Math.ceil(cards.length / getPerPage()));
+
+  const getPageOffset = (pageIndex) => {
+    const firstCard = cards[pageIndex * getPerPage()];
+    return firstCard ? firstCard.offsetLeft : 0;
+  };
+
+  const getCurrentPage = () => {
+    const total = getTotalPages();
+    const scrollLeft = projectsTrack.scrollLeft;
+    let closest = 0;
+    let minDiff = Infinity;
+    for (let i = 0; i < total; i++) {
+      const diff = Math.abs(scrollLeft - getPageOffset(i));
+      if (diff < minDiff) {
+        minDiff = diff;
+        closest = i;
+      }
+    }
+    return closest;
+  };
+
+  const scrollToPage = (pageIndex) => {
+    const clamped = Math.max(0, Math.min(getTotalPages() - 1, pageIndex));
+    projectsTrack.scrollTo({
+      left: getPageOffset(clamped),
+      behavior: "smooth",
+    });
+  };
+
+  const renderDots = () => {
+    const total = getTotalPages();
+    projectsDots.innerHTML = "";
+    for (let i = 0; i < total; i++) {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "carousel-dot";
+      dot.setAttribute("aria-label", `Go to project page ${i + 1}`);
+      dot.addEventListener("click", () => scrollToPage(i));
+      projectsDots.appendChild(dot);
+    }
+  };
+
+  const updateControls = () => {
+    const page = getCurrentPage();
+    const total = getTotalPages();
+    projectsPrev.disabled = page <= 0;
+    projectsNext.disabled = page >= total - 1;
+
+    projectsDots.querySelectorAll(".carousel-dot").forEach((dot, idx) => {
+      dot.classList.toggle("active", idx === page);
+    });
+  };
+
+  projectsPrev.addEventListener("click", () => scrollToPage(getCurrentPage() - 1));
+  projectsNext.addEventListener("click", () => scrollToPage(getCurrentPage() + 1));
+
+  projectsTrack.addEventListener("scroll", updateControls, { passive: true });
+  window.addEventListener("resize", () => {
+    renderDots();
+    updateControls();
+  });
+
+  renderDots();
+  updateControls();
+}
