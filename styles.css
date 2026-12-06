@@ -728,6 +728,46 @@ a {
   color: var(--text-muted);
 }
 
+/* ===== Certifications ===== */
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.cert-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.cert-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.cert-issuer {
+  align-self: flex-start;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-bg);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+}
+
+.cert-card h3 {
+  font-size: 1.05rem;
+  line-height: 1.4;
+  flex-grow: 1;
+}
+
 /* ===== Contact ===== */
 .contact-grid {
   display: grid;
@@ -849,7 +889,8 @@ a {
     grid-template-columns: 1fr;
   }
 
-  .skills-grid {
+  .skills-grid,
+  .certs-grid {
     grid-template-columns: 1fr;
   }
 
